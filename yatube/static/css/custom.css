@@ -1,0 +1,91 @@
+/* AutoGarage — custom styles */
+
+:root {
+    --ag-red: #e63946;
+    --ag-dark: #1c1c1e;
+}
+
+/* Пагинация */
+.page-link {
+    color: var(--ag-red);
+}
+
+.page-item.active .page-link {
+    background-color: var(--ag-red);
+    border-color: var(--ag-red);
+}
+
+/* Бренд */
+.navbar-brand {
+    font-size: 1.3rem;
+    letter-spacing: 0.5px;
+}
+
+/* Карточки обсуждений */
+article {
+    margin-bottom: 1.5rem;
+    border-radius: 8px;
+    background-color: #fff;
+}
+
+article:hover {
+    box-shadow: 0 0.4rem 1rem rgba(230, 57, 70, 0.12);
+    transition: box-shadow 0.25s ease;
+}
+
+/* Подсветка поиска */
+.highlight {
+    background-color: #ffeb3b;
+    color: #000;
+    font-weight: bold;
+    padding: 0 2px;
+    border-radius: 3px;
+    transition: background-color 0.3s ease;
+}
+
+.highlight:hover {
+    background-color: #ffc107;
+}
+
+/* Текст поста */
+.card-text {
+    line-height: 1.7;
+    font-size: 1.05rem;
+}
+
+/* Аватары в поиске участников */
+.card .rounded-circle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Кнопки в хедере */
+.navbar .btn-sm {
+    font-size: 0.875rem;
+    padding: 0.25rem 0.75rem;
+}
+
+/* Контекст поиска */
+.search-context {
+    background-color: #f8f9fa;
+    padding: 1rem;
+    border-radius: 5px;
+    border-left: 4px solid var(--ag-red);
+    font-family: 'Courier New', monospace;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+/* body фон чуть теплее */
+body {
+    background-color: #f5f5f5;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .navbar .d-flex {
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+}

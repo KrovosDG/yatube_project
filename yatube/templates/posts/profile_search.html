@@ -1,0 +1,112 @@
+{% extends 'base.html' %}
+
+{% block title %}
+  {% if query %}
+    Поиск участников: {{ query }} - AutoGarage
+  {% else %}
+    Поиск участников - AutoGarage
+  {% endif %}
+{% endblock %}
+
+{% block content %}
+<div class="row">
+  <div class="col-12">
+    <h1 class="mb-4">
+      <i class="bi bi-people-fill me-2" style="color:#e63946;"></i>
+      Поиск участников
+    </h1>
+
+    <div class="card mb-4 border-0 shadow-sm">
+      <div class="card-header text-white" style="background-color:#e63946;">
+        <h5 class="mb-0">
+          <i class="bi bi-search"></i>
+          Найдите участника по имени или логину
+        </h5>
+      </div>
+      <div class="card-body">
+        <form method="get" action="{% url 'posts:profile_search' %}" class="row g-3">
+          <div class="col-md-10">
+            <div class="input-group">
+              <span class="input-group-text bg-white">
+                <i class="bi bi-person"></i>
+              </span>
+              <input type="text" name="q" class="form-control form-control-lg"
+                     placeholder="Например: admin, Иван..."
+                     value="{{ query }}">
+            </div>
+          </div>
+          <div class="col-md-2">
+            <button type="submit" class="btn btn-lg w-100 text-white" style="background-color:#e63946;">
+              <i class="bi bi-search"></i> Найти
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    {% if query %}
+      <div class="alert alert-info">
+        <i class="bi bi-info-circle-fill me-2"></i>
+        Найдено участников: <strong>{{ total_users }}</strong>
+      </div>
+    {% endif %}
+
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+      {% for user in page_obj %}
+        <div class="col">
+          <div class="card h-100 border-0 shadow-sm">
+            <div class="card-body">
+              <div class="d-flex align-items-center mb-3">
+                <div class="rounded-circle d-flex align-items-center justify-content-center me-3"
+                     style="width:50px;height:50px;background-color:#1c1c1e;">
+                  <i class="bi bi-person-fill fs-3" style="color:#e63946;"></i>
+                </div>
+                <div>
+                  <h5 class="card-title mb-0">
+                    {{ user.get_full_name|default:user.username }}
+                  </h5>
+                  <p class="text-muted mb-0 small">@{{ user.username }}</p>
+                </div>
+              </div>
+              <p class="card-text">
+                <i class="bi bi-chat-left-text-fill me-1" style="color:#e63946;"></i>
+                Обсуждений: {{ user.posts.count }}
+              </p>
+              <a href="{% url 'posts:profile' user.username %}" class="btn btn-sm text-white mt-2 w-100" style="background-color:#e63946;">
+                <i class="bi bi-box-arrow-right"></i> Перейти в профиль
+              </a>
+            </div>
+          </div>
+        </div>
+      {% empty %}
+        {% if query %}
+          <div class="col-12">
+            <div class="alert alert-warning text-center">
+              <i class="bi bi-exclamation-triangle-fill me-2"></i>
+              По запросу "{{ query }}" ничего не найдено.
+            </div>
+          </div>
+        {% else %}
+          <div class="col-12">
+            <div class="alert alert-info text-center">
+              <i class="bi bi-info-circle-fill me-2"></i>
+              Введите имя или логин участника для поиска.
+            </div>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+
+    {% include 'includes/paginator.html' %}
+
+    {% if query %}
+      <div class="text-center mt-4">
+        <a href="{% url 'posts:profile_search' %}" class="btn btn-outline-secondary">
+          <i class="bi bi-arrow-left me-1"></i>
+          Показать всех участников
+        </a>
+      </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

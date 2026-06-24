@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Аккаунт активирован - AutoGarage{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6 text-center">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body py-5">
+        <i class="bi bi-check-circle-fill" style="font-size:4rem; color:#e63946;"></i>
+        <h2 class="mt-3">Аккаунт активирован!</h2>
+        <p class="text-muted mt-3">
+          Добро пожаловать на AutoGarage, <strong>{{ user.username }}</strong>!
+          Теперь можешь войти и участвовать в обсуждениях.
+        </p>
+        <a href="{% url 'users:login' %}" class="btn text-white mt-3" style="background-color:#e63946;">
+          <i class="bi bi-box-arrow-in-right me-1"></i> Войти
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Технологии - AutoGarage{% endblock %}
+{% block content %}
+<div class="row">
+  <div class="col-12">
+    <h1 class="mb-4">
+      <i class="bi bi-cpu-fill me-2" style="color:#e63946;"></i>
+      Технологии проекта AutoGarage
+    </h1>
+  </div>
+
+  <aside class="col-12 col-md-3">
+    <div class="card border-0 shadow-sm">
+      <div class="card-header text-white" style="background-color:#1c1c1e;">
+        <h5 class="mb-0">Стек технологий</h5>
+      </div>
+      <ul class="list-group list-group-flush">
+        <li class="list-group-item">
+          <i class="bi bi-filetype-py me-2" style="color:#e63946;"></i>
+          <strong>Python 3.9</strong> — основной язык
+        </li>
+        <li class="list-group-item">
+          <i class="bi bi-server me-2" style="color:#e63946;"></i>
+          <strong>Django 4.2</strong> — веб-фреймворк
+        </li>
+        <li class="list-group-item">
+          <i class="bi bi-database-fill me-2" style="color:#e63946;"></i>
+          <strong>SQLite</strong> — база данных
+        </li>
+        <li class="list-group-item">
+          <i class="bi bi-bootstrap-fill me-2" style="color:#e63946;"></i>
+          <strong>Bootstrap 5</strong> — CSS-фреймворк
+        </li>
+        <li class="list-group-item">
+          <i class="bi bi-code-slash me-2" style="color:#e63946;"></i>
+          <strong>HTML/CSS</strong> — вёрстка
+        </li>
+      </ul>
+    </div>
+  </aside>
+
+  <article class="col-12 col-md-9">
+    <div class="card border-0 shadow-sm">
+      <div class="card-header text-white" style="background-color:#1c1c1e;">
+        <h5 class="mb-0"><i class="bi bi-gear-fill me-2" style="color:#e63946;"></i>Как создавался проект</h5>
+      </div>
+      <div class="card-body">
+        <p class="card-text">
+          AutoGarage создавался пошагово, следуя лучшим практикам Django:
+        </p>
+        <ul>
+          <li>Настройка виртуального окружения и зависимостей через <code>venv</code> и <code>pip</code></li>
+          <li>Разработаны модели <code>Post</code> и <code>Group</code> с применением ООП</li>
+          <li>Реализованы view-функции, URL-маршруты и шаблоны Django</li>
+          <li>Подключён Bootstrap 5 для адаптивной вёрстки</li>
+          <li>Добавлена пагинация и поиск с подсветкой через кастомные теги</li>
+          <li>Реализована система регистрации и авторизации пользователей</li>
+          <li>Написаны декораторы для защиты views</li>
+          <li>Реализованы сериализаторы и тесты (forms, models, views)</li>
+        </ul>
+
+        <div class="alert border-0 mt-3" style="background-color:#fff3f3;">
+          <i class="bi bi-check-circle-fill me-2" style="color:#e63946;"></i>
+          Проект продолжает развиваться!
+        </div>
+      </div>
+    </div>
+  </article>
+</div>
+{% endblock %}

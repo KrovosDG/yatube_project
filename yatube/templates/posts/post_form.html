@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% block title %}
+  {% if is_edit %}
+    Редактировать обсуждение - AutoGarage
+  {% else %}
+    Новое обсуждение - AutoGarage
+  {% endif %}
+{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <div class="card border-0 shadow-sm">
+      <div class="card-header text-white" style="background-color:#1c1c1e;">
+        <i class="bi bi-chat-left-text-fill me-1" style="color:#e63946;"></i>
+        {% if is_edit %}
+          Редактировать обсуждение
+        {% else %}
+          Создать новое обсуждение
+        {% endif %}
+      </div>
+      <div class="card-body">
+        <form method="post" action="
+          {% if is_edit %}
+            {% url 'posts:post_edit' post_id %}
+          {% else %}
+            {% url 'posts:post_create' %}
+          {% endif %}
+        ">
+          {% csrf_token %}
+
+          {% for field in form %}
+            <div class="form-group row my-3">
+              <label for="{{ field.id_for_label }}" class="form-label">
+                {{ field.label }}
+                {% if field.field.required %}
+                  <span class="required text-danger">*</span>
+                {% endif %}
+              </label>
+              {{ field }}
+              {% if field.help_text %}
+                <small class="form-text text-muted">{{ field.help_text }}</small>
+              {% endif %}
+              {% if field.errors %}
+                <div class="alert alert-danger mt-2">{{ field.errors }}</div>
+              {% endif %}
+            </div>
+          {% endfor %}
+
+          <div class="d-flex justify-content-between mt-4">
+            <a href="{% url 'posts:index' %}" class="btn btn-secondary">
+              Отмена
+            </a>
+            <button type="submit" class="btn text-white" style="background-color:#e63946;">
+              {% if is_edit %}
+                <i class="bi bi-save"></i> Сохранить изменения
+              {% else %}
+                <i class="bi bi-send"></i> Опубликовать
+              {% endif %}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

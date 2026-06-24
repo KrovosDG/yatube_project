@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+
+{% block title %}
+  {% if query %}
+    Поиск разделов: {{ query }} - AutoGarage
+  {% else %}
+    Все разделы - AutoGarage
+  {% endif %}
+{% endblock %}
+
+{% block content %}
+<div class="row">
+  <div class="col-12">
+    <h1 class="mb-4">
+      <i class="bi bi-grid-fill" style="color:#e63946;"></i>
+      {% if query %}
+        Результаты поиска разделов
+      {% else %}
+        Все разделы AutoGarage
+      {% endif %}
+    </h1>
+
+    {% if query %}
+      <div class="alert alert-info">
+        <i class="bi bi-info-circle-fill me-2"></i>
+        Найдено разделов: <strong>{{ total_groups }}</strong>
+      </div>
+
+      {% if total_groups == 0 %}
+        <div class="alert alert-warning">
+          <i class="bi bi-exclamation-triangle-fill me-2"></i>
+          По запросу "{{ query }}" ничего не найдено.
+        </div>
+      {% endif %}
+    {% endif %}
+
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+      {% for group in page_obj %}
+        <div class="col">
+          <div class="card h-100 border-0 shadow-sm">
+            <div class="card-body">
+              <h5 class="card-title">
+                <i class="bi bi-tools me-2" style="color:#e63946;"></i>
+                {{ group.title }}
+              </h5>
+              <p class="card-text text-muted">
+                {{ group.description|truncatechars:100 }}
+              </p>
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="badge bg-secondary">
+                  <i class="bi bi-chat-left-text-fill me-1"></i>
+                  Обсуждений: {{ group.posts.count }}
+                </span>
+                <a href="{% url 'posts:group_list' group.slug %}" class="btn btn-sm text-white" style="background-color:#e63946;">
+                  Перейти <i class="bi bi-arrow-right"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      {% empty %}
+        {% if not query %}
+          <div class="col-12">
+            <div class="alert alert-info">
+              <i class="bi bi-inbox-fill me-2"></i>
+              Пока нет ни одного раздела.
+              <a href="/admin/posts/group/add/" class="alert-link">Создайте первый раздел в админке</a>.
+            </div>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+
+    {% include 'includes/paginator.html' %}
+
+    {% if query %}
+      <div class="text-center mt-4">
+        <a href="{% url 'posts:groups_list' %}" class="btn btn-outline-secondary">
+          <i class="bi bi-arrow-left me-1"></i>
+          Показать все разделы
+        </a>
+      </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

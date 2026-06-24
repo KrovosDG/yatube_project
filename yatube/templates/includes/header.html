@@ -1,0 +1,78 @@
+{% load static %}
+<nav class="navbar navbar-dark" style="background-color: #1c1c1e">
+  <div class="container">
+    <div class="d-flex align-items-center">
+      <a class="navbar-brand" href="{% url 'posts:index' %}">
+        <i class="bi bi-wrench-adjustable-circle-fill" style="color:#e63946"></i>
+        <span style="color:#e63946; font-weight:bold;">Auto</span><span style="color:#fff;">Garage</span>
+      </a>
+
+      {% if request.resolver_match.view_name != 'posts:index' %}
+        <a href="{% url 'posts:index' %}" class="btn btn-outline-light btn-sm ms-2">
+          <i class="bi bi-house-door"></i> На главную
+        </a>
+      {% endif %}
+    </div>
+
+    <div class="d-flex align-items-center">
+      <!-- Поиск разделов -->
+      <div class="me-3">
+        <form method="get" action="{% url 'posts:group_search' %}" class="d-flex">
+          <input type="text" name="q" class="form-control form-control-sm"
+                 placeholder="Поиск разделов..." value="{{ search_query }}"
+                 style="width: 150px;">
+          <button type="submit" class="btn btn-danger btn-sm ms-1">
+            <i class="bi bi-search"></i>
+          </button>
+        </form>
+      </div>
+
+      <div class="vr mx-2" style="height: 30px; background:#555;"></div>
+
+      <!-- Поиск пользователей -->
+      <div class="me-3">
+        <a href="{% url 'posts:profile_search' %}" class="btn btn-outline-light btn-sm">
+          <i class="bi bi-person-plus"></i> Найти участника
+        </a>
+      </div>
+
+      <div class="vr mx-2" style="height: 30px; background:#555;"></div>
+
+      <!-- Навигация -->
+      {% with request.resolver_match.view_name as view_name %}
+      <ul class="nav nav-pills">
+        <li class="nav-item">
+          <a class="nav-link text-white {% if view_name == 'about:author' %}active{% endif %}"
+             href="{% url 'about:author' %}">Об авторе</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-white {% if view_name == 'about:tech' %}active{% endif %}"
+             href="{% url 'about:tech' %}">Технологии</a>
+        </li>
+
+        {% if user.is_authenticated %}
+          <li class="nav-item">
+            <a class="nav-link text-white {% if view_name == 'posts:post_create' %}active{% endif %}"
+               href="{% url 'posts:post_create' %}">
+              <i class="bi bi-plus-circle"></i> Новое обсуждение
+            </a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-white" href="{% url 'users:logout' %}">Выйти</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" style="color:#e63946;" href="{% url 'posts:profile' user.username %}">{{ user.username }}</a>
+          </li>
+        {% else %}
+          <li class="nav-item">
+            <a class="nav-link text-white" href="{% url 'users:login' %}">Войти</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-white" href="{% url 'users:signup' %}">Регистрация</a>
+          </li>
+        {% endif %}
+      </ul>
+      {% endwith %}
+    </div>
+  </div>
+</nav>

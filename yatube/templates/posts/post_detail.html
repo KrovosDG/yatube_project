@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+
+{% block title %}
+  Обсуждение — AutoGarage
+{% endblock %}
+
+{% block content %}
+<div class="row">
+  <div class="col-12 col-md-3">
+    <aside class="card border-0 shadow-sm">
+      <div class="card-header text-white" style="background-color:#1c1c1e;">
+        <i class="bi bi-info-circle me-1"></i> Информация
+      </div>
+      <div class="card-body p-0">
+        <ul class="list-group list-group-flush">
+          <li class="list-group-item">
+            <i class="bi bi-calendar3 me-2" style="color:#e63946;"></i>
+            {{ post.pub_date|date:"d E Y H:i" }}
+          </li>
+
+          {% if post.group %}
+            <li class="list-group-item">
+              <i class="bi bi-tools me-2" style="color:#e63946;"></i>
+              Раздел: {{ post.group.title }}
+              <a href="{% url 'posts:group_list' post.group.slug %}" class="ms-2 text-danger">
+                все обсуждения раздела
+              </a>
+            </li>
+          {% endif %}
+
+          <li class="list-group-item">
+            <i class="bi bi-person-circle me-2" style="color:#e63946;"></i>
+            Автор: {{ post.author.get_full_name|default:post.author.username }}
+          </li>
+
+          <li class="list-group-item d-flex justify-content-between align-items-center">
+            Всего обсуждений автора:
+            <span class="badge rounded-pill text-white" style="background-color:#e63946;">{{ total_posts }}</span>
+          </li>
+
+          <li class="list-group-item">
+            <a href="{% url 'posts:profile' post.author.username %}" class="text-danger">
+              все обсуждения пользователя
+            </a>
+          </li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <article class="col-12 col-md-9">
+    <div class="card border-0 shadow-sm">
+      <div class="card-header text-white" style="background-color:#1c1c1e;">
+        <i class="bi bi-chat-left-text-fill me-1" style="color:#e63946;"></i>
+        Обсуждение
+      </div>
+      <div class="card-body">
+        <p class="card-text mt-3" style="font-size:1.1rem; line-height:1.7;">{{ post.text }}</p>
+
+        {% if user.is_authenticated and post.author == user %}
+          <div class="mt-4">
+            <a href="{% url 'posts:post_edit' post.id %}" class="btn btn-warning">
+              <i class="bi bi-pencil-square"></i> Редактировать
+            </a>
+            <a href="{% url 'posts:post_delete' post.id %}" class="btn btn-outline-danger ms-2">
+              <i class="bi bi-trash3"></i> Удалить
+            </a>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </article>
+</div>
+{% endblock %}
